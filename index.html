@@ -13,16 +13,22 @@
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
     a{color:inherit;text-decoration:none}.wrap{width:min(1080px,92%);margin:auto}
     header{background:var(--navy);color:white;padding:16px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;font-size:1.05rem}.nav a{color:#e8f1fa;font-size:.92rem}
-    .hero{background:linear-gradient(130deg,#10243a,#174d76);color:white;padding:76px 0 66px}.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:32px;align-items:center}
+    .hero{background:linear-gradient(130deg,#10243a,#174d76);color:white;padding:58px 0 62px}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
     .eyebrow{color:#ffd27b;font-weight:bold}.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.45;margin:10px 0 16px}.hero p{color:#e1ebf4;font-size:1.08rem;max-width:660px}
     .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:bold}.primary{background:var(--gold);color:#172536}.secondary{border:1px solid #a9c4da;color:white}
-    .hero-card{background:#ffffff12;border:1px solid #ffffff35;border-radius:18px;padding:24px}.hero-card strong{display:block;font-size:1.2rem;margin-bottom:8px}.hero-card p{font-size:.95rem;margin:0}
+    .hero-slider{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:4/3;min-height:250px;background:#0b1b2b;box-shadow:0 16px 38px #07152255;border:1px solid #ffffff35}
+    .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+    .hero-slide.active{opacity:1}
+    .slider-dots{position:absolute;bottom:13px;left:0;right:0;display:flex;justify-content:center;gap:9px;z-index:2}
+    .slider-dot{width:9px;height:9px;border-radius:50%;background:#ffffff80;border:1px solid #fff}
+    .slider-dot.active{background:var(--gold);transform:scale(1.25)}
     section{padding:58px 0}.section-title{text-align:center;margin:0 0 10px;font-size:1.8rem;color:var(--navy)}.lead{text-align:center;color:var(--muted);margin:0 auto 30px;max-width:700px}
     .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;padding:22px;border-radius:15px;box-shadow:0 5px 22px #1725360b}.card h3{margin:0 0 8px;color:var(--navy);font-size:1.08rem}.card p{margin:0;color:var(--muted)}
     .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#e3ebf2;box-shadow:0 5px 18px #17253618}
     .area{background:#eaf1f7}.contact{background:var(--navy);color:white;text-align:center}.contact .section-title{color:white}.contact p{color:#d7e3ee}.contact-note{font-size:.88rem;color:#b9cad9!important}
     footer{background:#0a1928;color:#b8c8d7;text-align:center;padding:20px;font-size:.85rem}
-    @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.cards,.gallery{grid-template-columns:1fr}.hero{padding:54px 0}.nav{align-items:flex-start;flex-direction:column}.nav-links{display:flex;gap:14px;flex-wrap:wrap}}
+    @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-slider{min-height:220px;aspect-ratio:16/10}.cards,.gallery{grid-template-columns:1fr}.hero{padding:44px 0}.nav{align-items:flex-start;flex-direction:column}.nav-links{display:flex;gap:14px;flex-wrap:wrap}}
+    @media(prefers-reduced-motion:reduce){.hero-slide{transition:none}}
   </style>
 </head>
 <body>
@@ -38,7 +44,12 @@
         <p>برای هماهنگی خدمات نصب، تنظیم و عیب‌یابی تجهیزات دریافت، با نصاب تماس بگیرید و پیش از مراجعه درباره نوع خدمات و هزینه سؤال کنید.</p>
         <div class="actions"><a class="btn primary" href="#contact">تماس و هماهنگی</a><a class="btn secondary" href="#services">مشاهده خدمات</a></div>
       </div>
-      <aside class="hero-card"><strong>خدمات در محل شما</strong><p>زمان مراجعه، محدوده پوشش و جزئیات کار پس از تماس و هماهنگی مشخص می‌شود.</p></aside>
+      <div class="hero-slider" aria-label="نمایش اسلایدی نمونه‌کارها">
+        <img class="hero-slide active" src="file_000000000f2481fb9586c58c0271cc2f.png" alt="نصاب در حال انجام تنظیم تجهیزات ماهواره" fetchpriority="high">
+        <img class="hero-slide" src="file_0000000045e481f58529918e8bb9882b.png" alt="نمای نزدیک عملیات تنظیم دیش ماهواره" loading="lazy">
+        <img class="hero-slide" src="file_00000000fdc081fba5a06e5454c73d76.png" alt="نصاب در حال سرویس تجهیزات دریافت" loading="lazy">
+        <div class="slider-dots" aria-hidden="true"><span class="slider-dot active"></span><span class="slider-dot"></span><span class="slider-dot"></span></div>
+      </div>
     </div></section>
     <section id="services"><div class="wrap">
       <h2 class="section-title">خدمات قابل ارائه</h2><p class="lead">برای اطلاع از امکان انجام هر خدمت، شرایط محل و تجهیزات خود را هنگام تماس توضیح دهید.</p>
@@ -49,23 +60,19 @@
       </div>
     </div></section>
     <section id="gallery" class="area"><div class="wrap">
-      <h2 class="section-title">نمونه‌کارها</h2><p class="lead">تصاویر پروژه‌ها و نمونه‌کارهای ثبت‌شده؛ موارد تکراریِ فایل در این مجموعه وجود ندارد.</p>
+      <h2 class="section-title">نمونه‌کارها</h2><p class="lead">تصاویر پروژه‌ها و نمونه‌کارهای ثبت‌شده.</p>
       <div class="gallery">
-        <img src="Screenshot_%DB%B2%DB%B0%DB%B2%DB%B6-%DB%B1%DB%B1-%DB%B2%DB%B8-%DB%B0%DB%B3-%DB%B0%DB%B6-%DB%B5%DB%B5-%DB%B2%DB%B5%DB%B4_com.miui.gallery.jpg" alt="تصویر نمونه‌کار 1" loading="lazy">
-        <img src="file_000000000f2481fb9586c58c0271cc2f.png" alt="تصویر نمونه‌کار 2" loading="lazy">
-        <img src="file_000000001d0c81fba7e89dc28b89a2bc.png" alt="تصویر نمونه‌کار 3" loading="lazy">
-        <img src="file_00000000411881f5947c51099f909372.png" alt="تصویر نمونه‌کار 4" loading="lazy">
-        <img src="file_0000000045e481f58529918e8bb9882b.png" alt="تصویر نمونه‌کار 5" loading="lazy">
-        <img src="file_000000004e4c81f59b07540cba6d7b7f.png" alt="تصویر نمونه‌کار 6" loading="lazy">
-        <img src="file_00000000647881f5bb7a40b2e0adbd4e.png" alt="تصویر نمونه‌کار 7" loading="lazy">
-        <img src="file_00000000746481fbae5635ba0daacb72.png" alt="تصویر نمونه‌کار 8" loading="lazy">
-        <img src="file_0000000099bc81f58a84ed7a368d0ad4.png" alt="تصویر نمونه‌کار 9" loading="lazy">
-        <img src="file_00000000cb2881f58ea4213b7ca7f2b5.png" alt="تصویر نمونه‌کار 10" loading="lazy">
-        <img src="file_00000000d2f881f5a7c728f97573899d.png" alt="تصویر نمونه‌کار 11" loading="lazy">
-        <img src="file_00000000fdc081fba5a06e5454c73d76.png" alt="تصویر نمونه‌کار 12" loading="lazy">
-      </div>
-        <div class="sample">تصویر واقعی نمونه‌کار دوم را اینجا قرار دهید</div>
-        <div class="sample">تصویر واقعی نمونه‌کار سوم را اینجا قرار دهید</div>
+        <img src="Screenshot_%DB%B2%DB%B0%DB%B2%DB%B6-%DB%B1%DB%B1-%DB%B2%DB%B8-%DB%B0%DB%B3-%DB%B0%DB%B6-%DB%B5%DB%B5-%DB%B2%DB%B5%DB%B4_com.miui.gallery.jpg" alt="مجموعه تصاویر نمونه‌کار نصب ماهواره" loading="lazy">
+        <img src="file_000000000f2481fb9586c58c0271cc2f.png" alt="نمونه‌کار نصب و تنظیم ماهواره" loading="lazy">
+        <img src="file_00000000411881f5947c51099f909372.png" alt="نمونه‌کار نصب تجهیزات دریافت" loading="lazy">
+        <img src="file_0000000045e481f58529918e8bb9882b.png" alt="تنظیم دیش ماهواره" loading="lazy">
+        <img src="file_000000004e4c81f59b07540cba6d7b7f.png" alt="بررسی تجهیزات دریافت" loading="lazy">
+        <img src="file_00000000647881f5bb7a40b2e0adbd4e.png" alt="نمونه‌کار سرویس ماهواره" loading="lazy">
+        <img src="file_00000000746481fbae5635ba0daacb72.png" alt="تنظیم تجهیزات ماهواره" loading="lazy">
+        <img src="file_0000000099bc81f58a84ed7a368d0ad4.png" alt="نصاب در محل کار" loading="lazy">
+        <img src="file_00000000cb2881f58ea4213b7ca7f2b5.png" alt="نمونه‌کار نصب و عیب‌یابی" loading="lazy">
+        <img src="file_00000000d2f881f5a7c728f97573899d.png" alt="بررسی و تنظیم دیش" loading="lazy">
+        <img src="file_00000000fdc081fba5a06e5454c73d76.png" alt="سرویس تجهیزات دریافت" loading="lazy">
       </div>
     </div></section>
     <section id="area"><div class="wrap">
@@ -78,5 +85,20 @@
     </div></section>
   </main>
   <footer><div class="wrap">خدمات نصب و تنظیم ماهواره در شهر قدس و محدوده‌های مورد تأیید | اطلاعات صفحه باید با خدمات واقعی تطبیق داده شود.</div></footer>
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll('.hero-slide'));
+      const dots = Array.from(document.querySelectorAll('.slider-dot'));
+      if (slides.length < 2) return;
+      let current = 0;
+      window.setInterval(() => {
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+      }, 4000);
+    })();
+  </script>
 </body>
 </html>
