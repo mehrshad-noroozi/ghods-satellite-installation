@@ -16,6 +16,10 @@
     .hero{background:linear-gradient(130deg,#10243a,#174d76);color:white;padding:58px 0 62px}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
     .eyebrow{color:#ffd27b;font-weight:bold}.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.45;margin:10px 0 16px}.hero p{color:#e1ebf4;font-size:1.08rem;max-width:660px}
     .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:bold}.primary{background:var(--gold);color:#172536}.secondary{border:1px solid #a9c4da;color:white}
+    .hero-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+    .hero-service{display:flex;align-items:center;gap:9px;min-height:58px;padding:10px 12px;border:1px solid #ffffff40;border-radius:12px;background:#ffffff12;color:#fff;font-size:.88rem;line-height:1.6}
+    .service-icon{font-size:1.35rem;flex:0 0 auto}
+    @media(max-width:760px){.hero-services{grid-template-columns:1fr}.hero-service{min-height:48px}}
     .hero-slider{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:4/3;min-height:250px;background:#0b1b2b;box-shadow:0 16px 38px #07152255;border:1px solid #ffffff35}
     .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
     .hero-slide.active{opacity:1}
@@ -50,7 +54,12 @@
       <div>
         <span class="eyebrow">خدمات سیار در شهر قدس و محدوده‌های اطراف</span>
         <h1>نصب و تنظیم ماهواره در شهر قدس و حومه</h1>
-        <p>ارائه خدمات نصب، تنظیم و عیب‌یابی، همراه با فروش رسیور، دیش و تجهیزات ماهواره با مناسب‌ترین قیمت‌ها و ضمانتِ موارد مشمول ضمانت.</p>
+        <p>از نصب تخصصی تا تأمین تجهیزات ماهواره‌ای؛ همراه مطمئن شما در شهر قدس و حومه.</p>
+        <div class="hero-services" aria-label="خدمات اصلی">
+          <div class="hero-service"><span class="service-icon" aria-hidden="true">🛠️</span><strong>نصب و راه‌اندازی</strong></div>
+          <div class="hero-service"><span class="service-icon" aria-hidden="true">🛰️</span><strong>عیب‌یابی و جهت‌یابی</strong></div>
+          <div class="hero-service"><span class="service-icon" aria-hidden="true">📡</span><strong>خرید و فروش تخصصی انواع تجهیزات ماهواره‌ای</strong></div>
+        </div>
         <div class="actions"><a class="btn primary" href="tel:+989300526266">تماس مستقیم</a><a class="btn secondary" href="#services">مشاهده خدمات و فروش</a></div>
       </div>
       <div class="hero-slider" aria-label="نمایش اسلایدی نمونه‌کارها">
