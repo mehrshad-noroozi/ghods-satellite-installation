@@ -29,7 +29,16 @@
     footer{background:#0a1928;color:#b8c8d7;text-align:center;padding:20px;font-size:.85rem}
     @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-slider{min-height:220px;aspect-ratio:16/10}.cards,.gallery{grid-template-columns:1fr}.hero{padding:44px 0}.nav{align-items:flex-start;flex-direction:column}.nav-links{display:flex;gap:14px;flex-wrap:wrap}}
     @media(prefers-reduced-motion:reduce){.hero-slide{transition:none}}
-  </style>
+  
+    .service-map{height:440px;width:100%;margin:22px auto 12px;border-radius:18px;overflow:hidden;border:1px solid #d8e1e9;box-shadow:0 12px 30px #10243a18;background:#e5edf3;z-index:1}
+    .map-caption{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-top:12px}
+    .map-key{display:inline-flex;align-items:center;gap:7px}
+    .map-dot{width:11px;height:11px;border-radius:50%;background:#1769aa;display:inline-block}
+    .map-ring{width:18px;height:18px;border:2px solid #d69a24;background:#f3b64235;border-radius:50%;display:inline-block}
+    .area-note{text-align:center;color:var(--muted);font-size:.88rem;margin:14px auto 0;max-width:760px}
+    #service-map .leaflet-popup-content{font-family:Tahoma,Arial,sans-serif;text-align:right;line-height:1.8}
+    @media(max-width:760px){.service-map{height:350px}}
+</style>
 </head>
 <body>
   <header><div class="wrap nav">
@@ -78,8 +87,12 @@
         <img src="file_00000000fdc081fba5a06e5454c73d76.png" alt="سرویس تجهیزات دریافت" loading="lazy">
       </div>
     </div></section>
-    <section id="area"><div class="wrap">
-      <h2 class="section-title">محدوده سرویس‌دهی</h2><p class="lead">محدوده اصلی فعالیت: شهر قدس. پوشش مناطق اطراف و امکان اعزام، هنگام تماس بررسی و تأیید می‌شود.</p>
+    <section id="area" class="area"><div class="wrap">
+      <h2 class="section-title">محدوده سرویس‌دهی</h2>
+      <p class="lead">مرکز محدودهٔ خدمات، شهر قدس است؛ پوشش تا شعاع ۱۰ کیلومتری اطراف شهر قدس.</p>
+      <div id="service-map" class="service-map" role="img" aria-label="نقشه شهر قدس و اطراف با دایره محدوده سرویس‌دهی به شعاع ده کیلومتر"></div>
+      <div class="map-caption"><span class="map-key"><i class="map-dot"></i> مرکز شهر قدس</span><span class="map-key"><i class="map-ring"></i> شعاع ۱۰ کیلومتر</span></div>
+      <p class="area-note">دایره، فاصلهٔ مستقیم ۱۰ کیلومتری از مرکز شهر قدس را نشان می‌دهد. امکان ارائهٔ خدمات در هر نشانی، هنگام تماس هماهنگ می‌شود.</p>
     </div></section>
     <section id="contact" class="contact"><div class="wrap">
       <h2 class="section-title">خرید و دریافت خدمات</h2>
@@ -89,6 +102,37 @@
     </div></section>
   </main>
   <footer><div class="wrap">نصب، تنظیم و فروش تجهیزات ماهواره در شهر قدس | تماس: ۰۹۳۰۰۵۲۶۲۶۶</div></footer>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    (() => {
+      const mapElement = document.getElementById('service-map');
+      if (mapElement && window.L) {
+        const center = [35.7214, 51.1090];
+        const map = L.map(mapElement, {scrollWheelZoom:false}).setView(center, 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+        L.circle(center, {
+          radius: 10000,
+          color: '#c58a1c',
+          weight: 3,
+          opacity: 0.95,
+          fillColor: '#f3b642',
+          fillOpacity: 0.16
+        }).addTo(map).bindPopup('محدودهٔ سرویس‌دهی: شعاع ۱۰ کیلومتر از مرکز شهر قدس');
+        L.circleMarker(center, {
+          radius: 7,
+          color: '#ffffff',
+          weight: 2,
+          fillColor: '#1769aa',
+          fillOpacity: 1
+        }).addTo(map).bindPopup('<strong>مرکز شهر قدس</strong><br>مبدأ اندازه‌گیری شعاع ۱۰ کیلومتر');
+        setTimeout(() => map.invalidateSize(), 150);
+      }
+    })();
+  </script>
   <script>
     (() => {
       const slides = Array.from(document.querySelectorAll('.hero-slide'));
