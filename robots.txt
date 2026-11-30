@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mehrshad-noroozi.github.io/ghods-satellite-installation/sitemap.xml
